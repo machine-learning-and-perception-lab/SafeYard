@@ -1,0 +1,23 @@
+# Dipendenze di tutto il progetto SafeYard (applicativo + training).
+# Installazione, dalla radice del repository:
+#   python -m venv .venv
+#   source .venv/bin/activate            (Windows: .venv\Scripts\Activate.ps1)
+#   pip install -r requirements.txt
+
+# --- Inferenza (applicativo e training) ---
+# Versione con cui sono stati addestrati i checkpoint in models/: con altre
+# versioni possono perdersi i nomi delle classi. Installa anche OpenCV.
+ultralytics==8.4.60
+torch>=2.4
+numpy
+pyyaml
+
+# --- Applicativo (app/) ---
+fastapi
+uvicorn[standard]>=0.35   # >=0.35 per --ws websockets-sansio
+python-multipart
+
+# --- Training federato (training/federated_learning/) ---
+# Le simulazioni usano Ray, che su Windows nativo ha supporto limitato:
+# su Windows eseguire il training federato da WSL2.
+flwr[simulation]>=1.13,<2.0

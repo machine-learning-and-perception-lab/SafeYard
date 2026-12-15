@@ -1,0 +1,21 @@
+# Ambienti e cache
+safeyard_venv/
+.venv*/
+__pycache__/
+*.pyc
+
+# Sistema
+.DS_Store
+
+# Training: si versionano configurazione e metriche delle run (args.yaml,
+# results.csv, grafici), non pesi e immagini di debug. I pesi pubblicati
+# stanno in models/.
+training/**/runs/**/*.pt
+training/**/runs/**/*batch*.jpg
+training/federated_learning/runs/*/client/
+training/federated_learning/runs/*/data/
+training/federated_learning/federated_data/
+training/federated_learning/base_models/
+
+# Applicativo: video caricati dagli utenti
+app/uploads/

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DPI Vision — Pannello di Rilevamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="mark">DP</div>
+      <div>
+        <h1>DPI Vision</h1>
+        <p>Rilevamento Dispositivi di Protezione Individuale · YOLO</p>
+      </div>
+    </div>
+    <div class="status-cluster">
+      <div class="status-pill"><span class="dot" id="connDot"></span><span id="connLabel">Nessuna sorgente</span></div>
+      <div class="status-pill"><span class="dot rec" id="recDot" style="display:none;"></span><span id="recLabel">Standby</span></div>
+      <div class="status-pill">MODELLO: YOLO-World-FT</div>
+      <div class="status-pill">FORMATO: COCO bbox</div>
+      <div class="status-pill" id="clock">--:--:--</div>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <!-- ================= SOURCE PANEL ================= -->
+    <aside class="panel">
+      <div class="panel-head">
+        <div class="eyebrow">01 · Ingresso</div>
+        <h2>Sorgente video</h2>
+      </div>
+      <div class="panel-body">
+
+        <div class="segmented">
+          <button id="tabUpload" class="active">Carica video</button>
+          <button id="tabLive">Sorgente live</button>
+        </div>
+
+        <div id="uploadBlock" class="source-block">
+          <label class="field-label">File video</label>
+          <div class="dropzone" id="dropzone">
+            <strong>Trascina un file qui</strong>
+            <span>oppure clicca per selezionarlo (mp4, mov, webm)</span>
+          </div>
+          <input type="file" id="fileInput" accept="video/*" style="display:none">
+          <div id="fileChip" style="display:none;"></div>
+        </div>
+
+        <div id="liveBlock" class="source-block" style="display:none;">
+          <label class="field-label">Cantiere</label>
+          <select id="siteSelect">
+            <option value="">Caricamento cantieri...</option>
+          </select>
+
+          <label class="field-label" style="margin-top:12px;">Dispositivo</label>
+          <select id="deviceSelect" disabled>
+            <option value="">Seleziona prima un cantiere</option>
+          </select>
+
+          <button class="btn btn-connect" id="refreshBtn" disabled>Aggiorna elenco dispositivi</button>
+          <button class="btn btn-connect" id="connectBtn" disabled>Connetti al dispositivo</button>
+          <p class="hint" id="liveHint">Seleziona cantiere e dispositivo, poi premi Connetti.</p>
+        </div>
+
+        <div class="source-block">
+          <label class="field-label">Elementi da rilevare</label>
+          <div class="dpi-list" id="dpiList"></div>
+        </div>
+
+        <button class="primary-btn" id="runBtn" disabled>Avvia rilevamento</button>
+        <p class="hint" id="runHint">Seleziona una sorgente e almeno un DPI per iniziare.</p>
+      </div>
+    </aside>
+
+    <!-- ================= VIEWER ================= -->
+    <section class="panel viewer">
+      <div class="viewer-inner" id="viewerInner">
+        <canvas id="overlayCanvas"></canvas>
+        <div class="hud-frame">
+          <div class="hud-corner tl"></div><div class="hud-corner tr"></div>
+          <div class="hud-corner bl"></div><div class="hud-corner br"></div>
+        </div>
+        <div class="viewer-toolbar">
+          <div class="tag" id="sourceTag">NESSUNA SORGENTE</div>
+          <div class="tag rec" id="recTag" style="display:none;"><span class="dot rec" style="display:inline-block; position:static;"></span>RILEVAMENTO ATTIVO</div>
+        </div>
+        <div class="placeholder" id="placeholder">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <strong>Nessuna sorgente video selezionata</strong>
+          <span>Carica un file o connettiti a una sorgente live dal pannello a sinistra</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOG PANEL ================= -->
+    <aside class="panel log-panel">
+      <div class="panel-head">
+        <div class="eyebrow">02 · Uscita</div>
+        <h2>Rilevamenti (COCO)</h2>
+      </div>
+      <div class="panel-body" id="logBody">
+        <div class="log-empty">I bounding box rilevati compariranno qui in formato COCO man mano che il rilevamento è attivo.</div>
+      </div>
+      <div class="export-row">
+        <button class="btn" id="exportBtn">Esporta sessione JSON</button>
+      </div>
+    </aside>
+
+  </div>
+
+<!-- Script classici caricati in ordine: condividono lo scope globale.
+     main.js va per ultimo perche' avvia la pagina. -->
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/checklist.js"></script>
+<script src="js/sources.js"></script>
+<script src="js/detection.js"></script>
+<script src="js/canvas.js"></script>
+<script src="js/log.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
